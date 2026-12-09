@@ -72,6 +72,13 @@ class CliTest(unittest.TestCase):
             code = cli.main([str(Path(tmp) / "missing.txt")])
         self.assertEqual(code, 2)
 
+    def test_zero_samples_exits_two(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            endpoints = Path(tmp) / "endpoints.txt"
+            endpoints.write_text("local http://127.0.0.1:8545\n", encoding="utf-8")
+            code = cli.main([str(endpoints), "--samples", "0"])
+        self.assertEqual(code, 2)
+
 
 if __name__ == "__main__":
     unittest.main()
